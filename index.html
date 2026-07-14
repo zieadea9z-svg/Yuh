@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>حماة البيئة</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(to right, #4CAF50, #8BC34A);
+    text-align:center;
+    direction:rtl;
+}
+
+#gameContainer{
+    background:white;
+    width: 55%;
+    margin: 30px auto;
+    padding: 18px;
+    border-radius: 5px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+    padding-top: 40px;
+    padding-right: 8px;
+    padding-left: 8px;
+}
+
+button{
+    width: 80%;
+    padding: 10px;
+    margin: 8px;
+    font-size:27.5px;
+    border:none;
+    border-radius: 28px;
+    cursor:pointer;
+    background:#4CAF50;
+    color:white;
+    
+}
+
+button:hover{
+    background:#388E3C;
+}
+
+#message{
+    font-size:20px;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.hidden{
+    display:none;
+}
+div{
+    font-size: 40px;
+}
+h1{
+    font-size: 60px;
+}
+h3{
+    font-size: 45px;
+}
+img{
+  width: 470px;
+}
+
+
+</style>
+</head>
+
+<body>
+<h1>🌿 لعبة حماة البيئة 🌿</h1>
+<h3 id="levelTitle">المستوى 1</h3>
+
+<div id="gameContainer">
+
+    <!-- صورة السؤال -->
+    <img id="questionImage" src="" width="300">
+
+    <!-- نص السؤال -->
+    <p id="questionText"></p>
+
+    <!-- الاختيارات -->
+    <div id="answers"></div>
+
+    <!-- رسالة النتيجة -->
+    <div id="message"></div>
+    
+    <!-- الفيديو عند الخطأ -->
+    <div style="margin-top: 35px;" id="videoContainer" class="hidden">
+        <video style="border: 4px solid black; object-fit: cover;" width="500px" height="375"
+        controls>
+            <source id="videoSource" src="" type="">
+        </video>
+        <div style="margin-top: 20px;">
+        <button style= onclick="retry()">حاول مرة أخرى</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const levels = [
+{
+question:"شاهدت شخصًا يرمي القمامة في النهر، ماذا تفعل؟",
+image:"IMG_2038.png",
+video:"1771267148.mp4",
+videoType:"",
+answers:[
+{ text:"أساعده في رمي المزيد", correct:false },
+{ text:"أتجاهل الأمر", correct:false },
+{ text:"أنصحه بعدم رمي القمامة وأخبر الكبار", correct:true },
+{ text:"أرمي زجاجة بلاستيك أيضًا", correct:false }
+]
+},
+{
+question:"أين يجب أن نرمي القمامة؟",
+image:"IMG_2039.png",
+video:"",
+videoType:"",
+answers:[
+{ text:"في الشارع", correct:false },
+{ text:"في البحر", correct:false },
+{ text:"في سلة المهملات", correct:true },
+{ text:"خلف الأشجار", correct:false }
+]
+},
+{
+question:"لماذا لا يجب قطع الأشجار بدون سبب؟",
+image:"IMG_2040.png",
+video:"",
+videoType:"",
+answers:[
+{ text:"لأنها تعطينا هواءً نظيفًا", correct:true },
+{ text:"لأنها لا فائدة منها", correct:false },
+{ text:"لأنها مزعجة", correct:false },
+{ text:"لأنها قبيحة", correct:false }
+]
+},
+{
+question:"عند غسل يديك، ماذا تفعل؟",
+image:"IMG_2042.png",
+video:"",
+videoType:"",
+answers:[
+{ text:"أترك الماء مفتوحًا", correct:false },
+{ text:"أغلق الماء بعد الانتهاء", correct:true },
+{ text:"ألعب بالماء", correct:false },
+{ text:"أفتح الماء أكثر", correct:false }
+]
+},
+{
+question:"عند مغادرة الغرفة، ماذا تفعل؟",
+image:"IMG_2043.png",
+video:"",
+videoType:"",
+answers:[
+{ text:"أترك الأنوار مضاءة", correct:false },
+{ text:"أطفئ الأنوار", correct:true },
+{ text:"أشغل جميع الأنوار", correct:false },
+{ text:"لا أهتم", correct:false }
+]
+},
+{
+question:"كيف نقلل من تلوث الهواء؟",
+image:"IMG_2044.png",
+video:"",
+videoType:"",
+answers:[
+{ text:"نحرق النفايات", correct:false },
+{ text:"نستخدم الدراجة أو المشي أحيانًا", correct:true },
+{ text:"نشغل السيارات دائمًا", correct:false },
+{ text:"نزيد المصانع", correct:false }
+]
+},
+{
+question:"ماذا نفعل بالعلب البلاستيكية؟",
+image:"IMG_2047.png",
+video:"",
+videoType:"",
+answers:[
+{ text:"نرميها في البحر", correct:false },
+{ text:"نحرقها", correct:false },
+{ text:"نعيد تدويرها", correct:true },
+{ text:"نكسرها ونرميها", correct:false }
+]
+},
+{
+question:"كيف نحمي الحيوانات؟",
+image:"IMG_2046.png",
+video:"",
+videoType:"",
+answers:[
+{ text:"نصطادها دائمًا", correct:false },
+{ text:"نحافظ على بيئتها", correct:true },
+{ text:"نلوث الغابة", correct:false },
+{ text:"نرمي القمامة في أماكنها", correct:false }
+]
+},
+{
+question:"كيف نقلل من التلوث الضوضائي؟",
+image:"IMG_2050.jpeg",
+video:"",
+videoType:"",
+answers:[
+{ text:"نرفع الصوت جدًا", correct:false },
+{ text:"نستخدم أصوات معتدلة", correct:true },
+{ text:"نصرخ في الشارع", correct:false },
+{ text:"نشغل مكبرات الصوت دائمًا", correct:false }
+]
+},
+{
+question:"ماذا يعني أن أكون صديقًا للبيئة؟",
+image:"",
+video:"",
+videoType:"",
+answers:[
+{ text:"أحافظ على نظافتها", correct:true },
+{ text:"ألوثها", correct:false },
+{ text:"أقطع الأشجار", correct:false },
+{ text:"أهدر الماء", correct:false }
+]
+}
+];
+
+let currentLevel = 0;
+
+function loadLevel(){
+    document.getElementById("videoContainer").classList.add("hidden");
+    document.getElementById("message").innerHTML="";
+    document.getElementById("levelTitle").innerText="المستوى " + (currentLevel+1);
+
+    const level = levels[currentLevel];
+
+    document.getElementById("questionText").innerText = level.question;
+    document.getElementById("questionImage").src = level.image;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML="";
+
+    level.answers.forEach(answer=>{
+        const btn = document.createElement("button");
+        btn.innerText = answer.text;
+        btn.onclick = ()=>checkAnswer(answer.correct);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(correct){
+    if(correct){
+        document.getElementById("message").innerHTML="🎉 أحسنت! تم اجتياز المستوى";
+        currentLevel++;
+        if(currentLevel < levels.length){
+            setTimeout(loadLevel,2000);
+        }else{
+            document.getElementById("message").innerHTML="🏆 مبروك! أنهيت جميع المستويات";
+        }
+    }else{
+        const level = levels[currentLevel];
+        document.getElementById("videoSource").src = level.video;
+        document.getElementById("videoSource").type = level.videoType;
+        document.querySelector("video").load();
+        document.getElementById("videoContainer").classList.remove("hidden");
+    }
+}
+
+function retry(){
+    document.getElementById("videoContainer").classList.add("hidden");
+    document.querySelector("video").pause();
+}
+loadLevel();
+</script>
+</body>
+</html>
